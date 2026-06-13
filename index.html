@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsiderJobs - Ish Qidirish Platformasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Umumiy Stillar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 1. Header Stili */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .logo i {
+            color: #2563eb;
+            margin-right: 8px;
+            font-size: 24px;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .recruiter-link {
+            font-weight: 500;
+            color: #4b5563;
+            transition: color 0.3s;
+        }
+
+        .recruiter-link:hover {
+            color: #2563eb;
+        }
+
+        .btn-login, .btn-register {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-login {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-login:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-register {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-register:hover {
+            background-color: #d1d5db;
+        }
+
+        /* 2. Hero Section (Siyohrang banner va Qidiruv) */
+        .hero {
+            background: linear-gradient(135deg, #4c1d95, #6d28d9);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            color: #ddd6fe;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            background-color: white;
+            padding: 8px;
+            border-radius: 30px;
+            display: flex;
+            max-width: 750px;
+            margin: 0 auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .search-input {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            padding: 0 15px;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .search-input:last-of-type {
+            border-right: none;
+        }
+
+        .search-input i {
+            color: #9ca3af;
+            margin-right: 10px;
+        }
+
+        .search-input input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .btn-search {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-search:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* 3. Trusted By Companies Section */
+        .trusted-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .trusted-title {
+            font-weight: 600;
+            color: #4b5563;
+            font-size: 14px;
+        }
+
+        .company-logos {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .company-logos span {
+            font-weight: 700;
+            font-size: 18px;
+            color: #9ca3af;
+            letter-spacing: 1px;
+        }
+
+        /* 4. Asosiy Kontent (Kategoriyalar va Vakansiyalar) */
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        /* Filtrlar / Kategoriyalar */
+        .sidebar {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #1f2937;
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        .category-item input {
+            margin-right: 10px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        /* Ishlar Ro'yxati */
+        .jobs-section h2 {
+            font-size: 22px;
+            margin-bottom: 5px;
+            color: #1f2937;
+        }
+
+        .jobs-section p {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .job-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #e5e7eb;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .job-card h4 {
+            font-size: 16px;
+            color: #1f2937;
+            margin-bottom: 15px;
+        }
+
+        .job-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .tag-location { background-color: #eff6ff; color: #2563eb; }
+        .tag-level { background-color: #fef2f2; color: #ef4444; }
+        .tag-type { background-color: #f0fdf4; color: #16a34a; }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f3f4f6;
+            padding-top: 12px;
+            margin-top: 10px;
+        }
+
+        .job-salary {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1f2937;
+        }
+
+        /* YANGI: Apply Now tugmasi va uning animatsiyalari */
+        .btn-apply {
+            background-color: #f3f4f6;
+            color: #1f2937;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-width: 105px;
+            position: relative;
+        }
+
+        .btn-apply:hover {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        /* Yuklanish (Loading) holati */
+        .btn-apply.loading {
+            background-color: #2563eb;
+            color: white;
+            pointer-events: none; /* Qayta bosishni taqiqlash */
+        }
+
+        .btn-apply.loading .spinner {
+            display: block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        /* Muvaffaqiyatli topshirilgan holati */
+        .btn-apply.applied {
+            background-color: #10b981 !important; /* Yashil rang */
+            color: white !important;
+            pointer-events: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 5. Sign In / Sign Up Modal formalari */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .auth-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.show .auth-card {
+            transform: scale(1);
+        }
+
+        .auth-card h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            color: #1f2937;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .auth-switch {
+            font-size: 12px;
+            text-align: center;
+            margin-top: 15px;
+            color: #6b7280;
+        }
+
+        .auth-switch span {
+            color: #2563eb;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* 6. Footer Section */
+        footer {
+            background-color: #111827;
+            color: #9ca3af;
+            padding: 40px 0;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* Mobil qurilmalar uchun moslashuvchanlik */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .search-box {
+                flex-direction: column;
+                border-radius: 15px;
+                gap: 10px;
+            }
+            .search-input {
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+                padding-bottom: 10px;
+            }
+            .trusted-section {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-nav">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-briefcase"></i>Insider<span>jobs</span>
+            </a>
+            <div class="nav-buttons">
+                <a href="#" class="recruiter-link">Recruiter Login</a>
+                <button class="btn-register" onclick="toggleAuth('signup')">Sign Up</button>
+                <button class="btn-login" onclick="toggleAuth('signin')">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Over 10,000+ jobs to apply</h1>
+            <p>Your Next Big Career Move Starts Right Here - Explore the Best Job Opportunities and Take the First Step Toward Your Future!</p>
+            
+            <div class="search-box">
+                <div class="search-input">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search for jobs...">
+                </div>
+                <div class="search-input">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text" placeholder="Location">
+                </div>
+                <button class="btn-search">Search</button>
+            </div>
+        </section>
+
+        <section class="trusted-section">
+            <div class="trusted-title">Trusted by</div>
+            <div class="company-logos">
+                <span><i class="fa-brands fa-microsoft"></i> Microsoft</span>
+                <span><i class="fa-solid fa-bag-shopping"></i> Walmart</span>
+                <span>accenture</span>
+                <span>SAMSUNG</span>
+                <span><i class="fa-brands fa-amazon"></i> amazon</span>
+                <span><i class="fa-brands fa-adobe"></i> Adobe</span>
+            </div>
+        </section>
+
+        <main class="main-content">
+            <aside class="sidebar">
+                <h3>Search by Categories</h3>
+                <label class="category-item">
+                    <input type="checkbox" checked> Programming
+                </label>
+                <label class="category-item">
+                    <input type="checkbox"> Data Science
+                </label>
+                <label class="category-item">
+                    <input type="checkbox"> Designing
+                </label>
+                <label class="category-item">
+                    <input type="checkbox"> Networking
+                </label>
+                <label class="category-item">
+                    <input type="checkbox"> Marketing
+                </label>
+            </aside>
+
+            <section class="jobs-section">
+                <h2>Latest jobs</h2>
+                <p>Get your desired job from top companies</p>
+
+                <div class="jobs-grid">
+                    <div class="job-card">
+                        <h4>Cloud Engineer</h4>
+                        <div class="job-tags">
+                            <span class="tag tag-location">Hyderabad</span>
+                            <span class="tag tag-level">Intermediate Level</span>
+                            <span class="tag tag-type">Full Time</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="job-salary">$45k - $60k</span>
+                            <button class="btn-apply" onclick="handleApply(this)">
+                                <span class="spinner" style="display: none;"></span>
+                                <span class="btn-text">Apply Now</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="job-card">
+                        <h4>Human Resources Specialist</h4>
+                        <div class="job-tags">
+                            <span class="tag tag-location">Washington</span>
+                            <span class="tag tag-level">Intermediate Level</span>
+                            <span class="tag tag-type">Remote</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="job-salary">$35k - $50k</span>
+                            <button class="btn-apply" onclick="handleApply(this)">
+                                <span class="spinner" style="display: none;"></span>
+                                <span class="btn-text">Apply Now</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="job-card">
+                        <h4>Cybersecurity Analyst</h4>
+                        <div class="job-tags">
+                            <span class="tag tag-location">Mumbai</span>
+                            <span class="tag tag-level">Intermediate Level</span>
+                            <span class="tag tag-type">Hybrid</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="job-salary">$50k - $75k</span>
+                            <button class="btn-apply" onclick="handleApply(this)">
+                                <span class="spinner" style="display: none;"></span>
+                                <span class="btn-text">Apply Now</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="authModal" onclick="closeAuth(event)">
+        <div class="auth-card" id="signinForm" style="display: none;">
+            <h3>Tizimga kirish</h3>
+            <div class="form-group">
+                <label>Email manzilingiz</label>
+                <input type="email" placeholder="example@mail.com">
+            </div>
+            <div class="form-group">
+                <label>Parol</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+            <button class="auth-btn">Kirish</button>
+            <div class="auth-switch">Sizda hali profil yo'qmi? <span onclick="toggleAuth('signup')">Ro'yxatdan o'tish</span></div>
+        </div>
+
+        <div class="auth-card" id="signupForm" style="display: none;">
+            <h3>Ro'yxatdan o'tish</h3>
+            <div class="form-group">
+                <label>To'liq ismingiz</label>
+                <input type="text" placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label>Email manzilingiz</label>
+                <input type="email" placeholder="example@mail.com">
+            </div>
+            <div class="form-group">
+                <label>Parol yarating</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+            <button class="auth-btn">Hisob yaratish</button>
+            <div class="auth-switch">Profilingiz bormi? <span onclick="toggleAuth('signin')">Kirish</span></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>InsiderJobs</h4>
+                <p>Dunyo bo'ylab eng yaxshi kompaniyalar va mutaxassislarni birlashtiruvchi platforma.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Nomzodlar uchun</h4>
+                <ul>
+                    <li><a href="#">Ish qidirish</a></li>
+                    <li><a href="#">Kompaniyalar</a></li>
+                    <li><a href="#">Yordam markazi</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Kompaniyalar uchun</h4>
+                <ul>
+                    <li><a href="#">E'lon joylashtirish</a></li>
+                    <li><a href="#">Talent qidirish</a></li>
+                    <li><a href="#">Narxlar</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 InsiderJobs. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // YANGI: Apply Now tugmasi uchun funksiya
+        function handleApply(button) {
+            const spinner = button.querySelector('.spinner');
+            const btnText = button.querySelector('.btn-text');
+
+            // Yuklanish holatini yoqamiz
+            button.classList.add('loading');
+            spinner.style.display = 'block';
+            btnText.innerText = 'Applying...';
+
+            // 1.5 soniyadan keyin muvaffaqiyatli holatga o'tkazamiz
+            setTimeout(() => {
+                button.classList.remove('loading');
+                button.classList.add('applied');
+                spinner.style.display = 'none';
+                btnText.innerHTML = '<i class="fa-solid fa-check"></i> Applied';
+            }, 1500);
+        }
+
+        // Modal oynalarni ochish funksiyasi (Silliq effekt bilan)
+        function toggleAuth(type) {
+            const overlay = document.getElementById('authModal');
+            const signin = document.getElementById('signinForm');
+            const signup = document.getElementById('signupForm');
+            
+            overlay.style.display = 'flex';
+            // setTimeout orqali CSS opacity silliq ishlashi ta'minlanadi
+            setTimeout(() => {
+                overlay.classList.add('show');
+            }, 10);
+
+            if(type === 'signin') {
+                signin.style.display = 'block';
+                signup.style.display = 'none';
+            } else {
+                signup.style.display = 'block';
+                signin.style.display = 'none';
+            }
+        }
+
+        // Modalni yopish
+        function closeAuth(e) {
+            if(e.target.id === 'authModal') {
+                const overlay = document.getElementById('authModal');
+                overlay.classList.remove('show');
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 300); // CSS transition vaqtiga mos
+            }
+        }
+    </script>
+</body>
+</html>
